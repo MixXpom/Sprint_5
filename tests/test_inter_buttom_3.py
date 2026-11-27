@@ -12,7 +12,7 @@ def test_login_via_register_page(driver, wait, user):
     # Авторизация
     wait.until(EC.visibility_of_element_located(LoginPage.EMAIL_INPUT))
     driver.find_element(*LoginPage.EMAIL_INPUT).send_keys(user["login"])
-        driver.find_element(*LoginPage.PASSWORD_INPUT).send_keys(user["password"])
+    driver.find_element(*LoginPage.PASSWORD_INPUT).send_keys(user["password"])
     driver.find_element(*LoginPage.LOGIN_BUTTON).click()
     
      # Успешный вход: пользователь снова на главной, видна ссылка «Конструктор»
