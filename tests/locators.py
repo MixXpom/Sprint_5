@@ -1,11 +1,11 @@
 from selenium.webdriver.common.by import By
 
-class registration_form:
+class RegisterForm:
     """Локаторы страницы Регистрации."""
     NAME = (By.XPATH, "//div[label[text()='Имя']]/input")
     EMAIL = (By.XPATH, "//label[text()='Email']/parent::div//input")
     PASSWORD_INPUT = (By.NAME, "Пароль")
-    REGISTR_BUTTON = (By.XPATH, "html/body/div/div/main/div/form/button")
+    REGISTER_BUTTON = (By.XPATH, "html/body/div/div/main/div/form/button")
 
 
 class LoginPage:

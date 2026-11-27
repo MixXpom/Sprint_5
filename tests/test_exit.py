@@ -1,4 +1,4 @@
-from locators import LoginPage, HeaderPage, ProfilePage
+from tests.locators import LoginPage, HeaderPage, ProfilePage
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
