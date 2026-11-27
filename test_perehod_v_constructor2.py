@@ -7,15 +7,15 @@ from selenium.webdriver.support import expected_conditions as EC
 
 driver = webdriver.Chrome()
 
-driver.get("https://stellarburgers.education-services.ru/account/profile")
+driver.get("https://stellarburgers.education-services.ru/login")
 
 email = driver.find_element(By.XPATH, "//label[text()='Email']/parent::div//input").send_keys('misha_khromyak_58111@gmail.com') 
 password = driver.find_element(By.NAME, 'Пароль').send_keys('123456')
 
-driver.find_element(By.XPATH, "html/body/div/div/header/nav/a/p[text()='Личный Кабинет']").click() #Переход в личный кабинет 
+driver.find_element(By.XPATH, "html/body/div/div/header/nav/a/p[text()='Личный Кабинет']").click() # Переход в личный кабинет
 
-# Найди кнопку "Конструктор" и кликни по ней
-driver.find_element(By.XPATH, "html/body/div/div/header/nav/ul/li/a/p[text()='Конструктор']").click()
+# Найди логотип "Stellar Burgers" и кликни по ней
+driver.find_element(By.CLASS_NAME, "AppHeader_header__logo__2D0X2").click()
 
 wait = WebDriverWait(driver, 10)
 text_complit_burger = wait.until(EC.visibility_of_element_located((By.XPATH, "//h1[text() = 'Соберите бургер']"))) #проверка успешного входа (отображение главной страницы)

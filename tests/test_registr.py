@@ -1,18 +1,19 @@
-from selenium import webdriver
+from locators import Registration_form
+from selenium.webdriver.support.wait import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 
-driver = webdriver.Chrome()
+def test_register_new_user(driver, wait):
 
-driver.get("https://stellarburgers.education-services.ru/register")
+    driver.get("https://stellarburgers.education-services.ru/register")
 
-name = driver.find_element(By.XPATH, "//div[label[text()='Имя']]/input").send_keys('Миша') # ввод имени в поле Имя
-email = driver.find_element(By.XPATH, "//label[text()='Email']/parent::div//input").send_keys('misha_khromyak_58111@gmail.com')  # Поле почты
+# Ввод данных для регистрации
+    driver.find_element(*Registration_form.NAME_INPUT).send_keys("Миша")
+    driver.find_element(*Registration_form.EMAIL_INPUT).send_keys("misha_khromyak_58111@gmail.com")
+    driver.find_element(*Registration_form.PASSWORD_INPUT).send_keys("123456")
 
-password = driver.find_element(By.NAME, 'Пароль').send_keys('123456')  #поле пороля
-
-
-# Найди кнопку "Войти" и кликни по ней
-driver.find_element(By.XPATH, "html/body/div/div/main/div/form/button").click()
-
-# Закрой браузер
-driver.quit()
+# Найди кнопку "Регистрироваться" и кликни по ней
+    driver.find_element(Registration_form.REGISTER_BUTTON).click()
+    
+# Дождаться перехода на страницу логина после успешной регистрации
+    wait.until(EC.url_contains("/login"))
