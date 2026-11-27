@@ -3,12 +3,12 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 
-def test_logout(driver, wait):
+def test_logout(driver, wait, user):
 
     driver.get("https://stellarburgers.education-services.ru/login")
 # Авторизация
-    driver.find_element(*LoginPage.EMAIL_INPUT).send_keys("misha_khromyak_58111@gmail.com")
-    driver.find_element(*LoginPage.PASSWORD_INPUT).send_keys("123456")
+    driver.find_element(*LoginPage.EMAIL_INPUT).send_keys(user["login"])
+    driver.find_element(*LoginPage.PASSWORD_INPUT).send_keys(user["password"])
     driver.find_element(*LoginPage.LOGIN_BUTTON).click()
 
 #Переход в личный кабинет 

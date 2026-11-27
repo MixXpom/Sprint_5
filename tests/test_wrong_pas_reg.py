@@ -1,24 +1,19 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
+from locators import RegisterForm
 from selenium.webdriver.support import expected_conditions as EC
 
-driver = webdriver.Chrome()
 
-driver.get("https://stellarburgers.education-services.ru/register")
+def test_register_with_invalid_password(driver, wait, user):
+    driver.get("https://stellarburgers.education-services.ru/register")
 
-name = driver.find_element(By.XPATH, "//div[label[text()='Имя']]/input").send_keys('Миша') # ввод имени в поле Имя
-email = driver.find_element(By.XPATH, "//label[text()='Email']/parent::div//input").send_keys('misha_khromyak_58111@gmail.com')  # Поле почты
+    driver.find_element(*RegisterForm.NAME_INPUT).send_keys("Миша")
+    driver.find_element(*RegisterForm.EMAIL_INPUT).send_keys(user["login"])
+    driver.find_element(*RegisterForm.PASSWORD_INPUT).send_keys("12345")  # короткий пароль
 
-password = driver.find_element(By.NAME, 'Пароль').send_keys('12345')  #поле пороля
 
+# Найди кнопку "Зарегистрироваться" и кликни по ней
+    register_btn = wait.until(EC.element_to_be_clickable(RegisterForm.REGISTER_BUTTON))
+    register_btn.click()
 
-# Найди кнопку "Войти" и кликни по ней
-driver.find_element(By.XPATH, "html/body/div/div/main/div/form/button").click()
-WebDriverWait(driver, 3)
-
-# Проверь атрибут placeholder для каждого элемента
-text_error = driver.find_element(By.XPATH, "//p[normalize-space()='Некорректный пароль']").text
-assert text_error == 'Некорректный пароль'
-# Закрой браузер
-driver.quit()
+# Проверь атрибут Текст ошибки ввода длины пароля
+    text_error = driver.find_element(RegisterForm.TEXT_ERROR).text
+    assert text_error == 'Некорректный пароль'

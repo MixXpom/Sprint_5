@@ -1,26 +1,22 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions
+from locators import RegisterPage, LoginPage, HeaderPage
+from selenium.webdriver.support import expected_conditions as EC
 
 
-driver = webdriver.Chrome()
+def test_login_via_register_page(driver, wait, user):
+    driver.get("https://stellarburgers.education-services.ru/register")
 
-driver.get("https://stellarburgers.education-services.ru/register")
-driver.find_element(By.XPATH, "html/body/div/div/main/div/div/p/a[text()='Войти']").click()
-WebDriverWait(driver, 5)
+    # Клик по ссылке «Войти» на странице регистрации
+    login_link = wait.until(EC.element_to_be_clickable(RegisterPage.LOGIN_LINK))
+    login_link.click()
 
-
-email = driver.find_element(By.XPATH, "//label[text()='Email']/parent::div//input").send_keys('misha_khromyak_58111@gmail.com') 
-password = driver.find_element(By.NAME, 'Пароль').send_keys('123456')
-
-# Найди кнопку "Войти" и кликни по ней
-driver.find_element(By.XPATH, "html/body/div/div/main/div/form/button").click()
-
-cabinet = driver.find_element(By.XPATH, "//p[text()='Конструктор']").text #проверка успешного входа (отображение главной страницы)
-
-assert cabinet == 'Конструктор'
-
-
-# Закрой браузер
-driver.quit()
+    # Авторизация
+    wait.until(EC.visibility_of_element_located(LoginPage.EMAIL_INPUT))
+    driver.find_element(*LoginPage.EMAIL_INPUT).send_keys(user["login"])
+        driver.find_element(*LoginPage.PASSWORD_INPUT).send_keys(user["password"])
+    driver.find_element(*LoginPage.LOGIN_BUTTON).click()
+    
+     # Успешный вход: пользователь снова на главной, видна ссылка «Конструктор»
+    wait.until(EC.visibility_of_element_located(HeaderPage.CONSTRUCTOR_LINK))
+    constructor_link = driver.find_element(HeaderPage.CONSTRUCTOR_LINK).text
+    assert constructor_link  == 'Конструктор'
+    
