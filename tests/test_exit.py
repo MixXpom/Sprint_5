@@ -1,14 +1,19 @@
-from tests.locators import LoginPage, HeaderPage, ProfilePage
+from locators import LoginPage, HeaderPage, ProfilePage
+from urls import URL_LOGIN
+from generators import UserGenerator
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 
-def test_logout(driver, wait, user):
+def test_logout(driver, wait):
 
-    driver.get("https://stellarburgers.education-services.ru/login")
+    driver.get(URL_LOGIN)
+   
 # Авторизация
-    driver.find_element(*LoginPage.EMAIL_INPUT).send_keys(user["login"])
-    driver.find_element(*LoginPage.PASSWORD_INPUT).send_keys(user["password"])
+    login = UserGenerator.generate_login()
+    password = UserGenerator.generate_password()
+    driver.find_element(*LoginPage.EMAIL_INPUT).send_keys(login)
+    driver.find_element(*LoginPage.PASSWORD_INPUT).send_keys(password)
     driver.find_element(*LoginPage.LOGIN_BUTTON).click()
 
 #Переход в личный кабинет 
