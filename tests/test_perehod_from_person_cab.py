@@ -4,7 +4,7 @@ from generators import UserGenerator
 from selenium.webdriver.support import expected_conditions as EC
 
 class TestNavigation:
-    def test_go_to_constructor_from_cabinet(driver, wait, user):
+    def test_go_to_constructor_from_cabinet(driver, wait):
         driver.get(URL_LOGIN)
 
         # Сначала авторизация — без неё тест не проверяет личный кабинет
@@ -30,7 +30,7 @@ class TestNavigation:
         title = wait.until(EC.visibility_of_element_located(ConstructorPage.BURGER_BUILDER_TITLE))
         assert title.text == "Соберите бургер"
 
-    def test_go_to_main_from_cabinet_by_logo(driver, wait, user):
+    def test_go_to_main_from_cabinet_by_logo(driver, wait):
         driver.get(URL_LOGIN)
 
         # Авторизация — без клика по «Войти» дальше личный кабинет не откроется
