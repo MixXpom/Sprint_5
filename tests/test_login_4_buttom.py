@@ -1,19 +1,20 @@
-from urls import BASE_URL, URL_REGISTER, URL_FORGOT_PAS
+from selenium.webdriver.support import expected_conditions as EC
 from generators import UserGenerator
 from locators import ConstructorPage, PasswordRecoveryPage, LoginPage, HeaderPage, RegisterForm
-from selenium.webdriver.support import expected_conditions as EC
+from urls import BASE_URL, URL_REGISTER, URL_FORGOT_PAS
+
 
 class TestLogin:
-    #Тесты входа с разных страниц.
+    """Тесты входа с разных страниц."""
 
-    def test_login_from_main_page(driver, wait):
+    def test_login_from_main_page(self, driver, wait):
         driver.get(BASE_URL)
 
- # Клик по кнопке «Войти в аккаунт» на главной
+    # Клик по кнопке «Войти в аккаунт» на главной
         login_btn = wait.until(EC.element_to_be_clickable(ConstructorPage.LOGIN_TO_ACCOUNT_BUTTON))
         login_btn.click()
 
-# Авторизация
+    # Авторизация
         wait.until(EC.visibility_of_element_located(LoginPage.EMAIL_INPUT))
         login = UserGenerator.generate_login()
         password = UserGenerator.generate_password()
@@ -21,18 +22,16 @@ class TestLogin:
         driver.find_element(*LoginPage.PASSWORD_INPUT).send_keys(password)
         driver.find_element(*LoginPage.LOGIN_BUTTON).click()
 
- # Успешный вход: пользователь снова на главной, видна ссылка «Конструктор»
-        wait.until(EC.visibility_of_element_located(HeaderPage.CONSTRUCTOR_LINK))
-        constructor_link = driver.find_element(HeaderPage.CONSTRUCTOR_LINKt)
-        assert constructor_link.is_displayed(), "Элемент «Конструктор» не отображается"
+    # Успешный вход: пользователь снова на главной, видна ссылка «Конструктор»
+        assert wait.until(EC.visibility_of_element_located(HeaderPage.CONSTRUCTOR_LINK)).is_displayed(), "Элемент «Конструктор» не отображается"
     
-    def test_login_via_personal_cabinet(driver, wait):
+    def test_login_via_personal_cabinet(sel, driver, wait):
         driver.get(BASE_URL)
 
         account_link = wait.until(EC.element_to_be_clickable(HeaderPage.PERSONAL_ACCOUNT))
         account_link.click()
 
-# Авторизация
+    # Авторизация
         email_input = wait.until(EC.visibility_of_element_located(LoginPage.EMAIL_INPUT))
         login = UserGenerator.generate_login()
         password = UserGenerator.generate_password()
@@ -40,12 +39,10 @@ class TestLogin:
         driver.find_element(*LoginPage.PASSWORD_INPUT).send_keys(password)
         driver.find_element(*LoginPage.LOGIN_BUTTON).click()
 
- # Успешный вход: пользователь снова на главной, видна ссылка «Конструктор»
-        wait.until(EC.visibility_of_element_located(HeaderPage.CONSTRUCTOR_LINK))
-        constructor_link = driver.find_element(HeaderPage.CONSTRUCTOR_LINK)
-        assert constructor_link.is_displayed(), "Элемент «Конструктор» не отображается"
+    # Успешный вход: пользователь снова на главной, видна ссылка «Конструктор»
+        assert wait.until(EC.visibility_of_element_located(HeaderPage.CONSTRUCTOR_LINK)).is_displayed(), "Элемент «Конструктор» не отображается"
 
-    def test_login_via_register_page(driver, wait):
+    def test_login_via_register_page(self, driver, wait):
         driver.get(URL_REGISTER)
 
     # Клик по ссылке «Войти» на странице регистрации
@@ -60,12 +57,10 @@ class TestLogin:
         driver.find_element(*LoginPage.PASSWORD_INPUT).send_keys(password)
         driver.find_element(*LoginPage.LOGIN_BUTTON).click()
     
-     # Успешный вход: пользователь снова на главной, видна ссылка «Конструктор»
-        wait.until(EC.visibility_of_element_located(HeaderPage.CONSTRUCTOR_LINK))
-        constructor_link = driver.find_element(HeaderPage.CONSTRUCTOR_LINK)
-        assert constructor_link.is_displayed(), "Элемент «Конструктор» не отображается"
+    # Успешный вход: пользователь снова на главной, видна ссылка «Конструктор»
+        assert wait.until(EC.visibility_of_element_located(HeaderPage.CONSTRUCTOR_LINK)).is_displayed(), "Элемент «Конструктор» не отображается"
 
-    def test_login_via_forgot_password_page(driver, wait):
+    def test_login_via_forgot_password_page(self, driver, wait):
         driver.get(URL_FORGOT_PAS)
 
     # Клик по ссылке «Войти» на странице восстановления пароля
@@ -81,6 +76,4 @@ class TestLogin:
         driver.find_element(*LoginPage.LOGIN_BUTTON).click()
 
      # Успешный вход: пользователь снова на главной, видна ссылка «Конструктор»
-        wait.until(EC.visibility_of_element_located(HeaderPage.CONSTRUCTOR_LINK))
-        constructor_link = driver.find_element(HeaderPage.CONSTRUCTOR_LINK)
-        assert constructor_link.is_displayed(), "Элемент «Конструктор» не отображается"
+        assert wait.until(EC.visibility_of_element_located(HeaderPage.CONSTRUCTOR_LINK)).is_displayed(), "Элемент «Конструктор» не отображается"

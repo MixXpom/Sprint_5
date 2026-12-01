@@ -7,12 +7,13 @@ class RegisterForm:
     PASSWORD_INPUT = (By.NAME, "Пароль")
     REGISTER_BUTTON = (By.XPATH, "//button[normalize-space()='Зарегистрироваться']")
     TEXT_ERROR = (By.XPATH, "//p[normalize-space()='Некорректный пароль']")
+    LOGIN_LINK = (By.CLASS_NAME, "Auth_link__1fOlj")
 
 class LoginPage:
     """Локаторы страницы авторизации."""
     EMAIL_INPUT = (By.XPATH, "//label[text()='Email']/parent::div//input")
     PASSWORD_INPUT = (By.NAME, "Пароль")
-    LOGIN_BUTTON = (By.XPATH, "//a[text()='Войти']")
+    LOGIN_BUTTON = (By.XPATH, "//button[text()='Войти']")
 
 
 class HeaderPage:
@@ -30,7 +31,7 @@ class ProfilePage:
 
 class PasswordRecoveryPage:
     """Локаторы страницы восстановления пароля."""
-    LOGIN_LINK = (By.XPATH, "//a[text()='Войти']")
+    LOGIN_LINK = (By.CLASS_NAME, "Auth_link__1fOlj")
 
 class ConstructorPage:
     """Локаторы страницы конструктора (главная)."""
