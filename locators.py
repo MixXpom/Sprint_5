@@ -35,7 +35,7 @@ class PasswordRecoveryPage:
 class ConstructorPage:
     """Локаторы страницы конструктора (главная)."""
     LOGIN_TO_ACCOUNT_BUTTON = (By.XPATH, "//button[text()='Войти в аккаунт']")
-    TAB_SOUСE = (By.XPATH, "//div[contains(@class, 'tab_tab') and .//span[normalize-space()='Соусы']]")
+    TAB_SOUCE = (By.XPATH, "//div[contains(@class, 'tab_tab') and .//span[normalize-space()='Соусы']]")
     TAB_BULKI = (By.XPATH, "//div[contains(@class, 'tab_tab') and .//span[normalize-space()='Булки']]")
-    TAB_NACINKI = (By.XPATH, "//span[contains(@class,'text_type_main-default') and contains(text(),'Начинки')]")
+    TAB_NACINKI = (By.XPATH, "//div[contains(@class, 'tab_tab') and .//span[normalize-space()='Начинки']]")
     BURGER_BUILDER_TITLE = (By.XPATH, "//h1[text() = 'Соберите бургер']")

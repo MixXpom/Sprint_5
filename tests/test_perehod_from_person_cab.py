@@ -23,8 +23,7 @@ class TestNavigation:
         
         driver.find_element(*RegisterForm.REGISTER_BUTTON).click()
         wait.until(EC.url_contains("/login"))
-        
-        
+                
         driver.get(URL_LOGIN)
 
         # Сначала авторизация — без неё тест не проверяет личный кабинет
@@ -44,9 +43,8 @@ class TestNavigation:
         constructor_link = wait.until(EC.element_to_be_clickable(HeaderPage.CONSTRUCTOR_LINK))
         constructor_link.click()
 
-    # Успешный переход: заголовок «Соберите бургер» на главной
-        title = wait.until(EC.visibility_of_element_located(ConstructorPage.BURGER_BUILDER_TITLE))
-        assert title.text == "Соберите бургер"
+        # Успешный переход: заголовок «Соберите бургер» отображается на главной
+        assert wait.until(EC.visibility_of_element_located(ConstructorPage.BURGER_BUILDER_TITLE)).is_displayed(), "После клика по логотипу заголовок «Соберите бургер» не отображается"
 
     def test_go_to_main_from_cabinet_by_logo(self, driver, wait):
         driver.get(URL_REGISTER)
@@ -87,8 +85,6 @@ class TestNavigation:
         logo = wait.until(EC.element_to_be_clickable(HeaderPage.LOGO))
         logo.click()
         wait.until(EC.url_contains("/"))
-    # Успешный переход: заголовок «Соберите бургер» на главной
+        # Успешный переход: заголовок «Соберите бургер» отображается на главной
         
-        assert wait.until(EC.visibility_of_element_located(ConstructorPage.BURGER_BUILDER_TITLE)).text == "Соберите бургер"
-
-    
+        assert wait.until(EC.visibility_of_element_located(ConstructorPage.BURGER_BUILDER_TITLE)).is_displayed(), "После клика по логотипу заголовок «Соберите бургер» не отображается"
