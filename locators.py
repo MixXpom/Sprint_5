@@ -20,8 +20,7 @@ class HeaderPage:
     """Локаторы шапки сайта."""
     PERSONAL_ACCOUNT = (By.XPATH, "//p[text()='Личный Кабинет']")
     CONSTRUCTOR_LINK = (By.XPATH, "//p[text()='Конструктор']")
-    LOGO = (By.CLASS_NAME, "AppHeader_header__logo")
-
+    LOGO = (By.XPATH, "//a[@href='/']")
 
 class ProfilePage:
     """Локаторы страницы личного кабинета."""

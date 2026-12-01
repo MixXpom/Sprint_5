@@ -1,16 +1,34 @@
-from locators import LoginPage, HeaderPage, ConstructorPage
-from urls import URL_LOGIN
+from locators import LoginPage, HeaderPage, ConstructorPage, RegisterForm
+from urls import URL_LOGIN, URL_REGISTER 
 from generators import UserGenerator
 from selenium.webdriver.support import expected_conditions as EC
 
 class TestNavigation:
-    def test_go_to_constructor_from_cabinet(driver, wait):
+    def test_go_to_constructor_from_cabinet(self, driver, wait):
+        driver.get(URL_REGISTER)
+        login = UserGenerator.generate_login()   # если generate_login возвращает полный email
+        password = UserGenerator.generate_password()
+        
+        name_input = driver.find_element(*RegisterForm.NAME)
+        name_input.clear()
+        name_input.send_keys("Миша")
+        
+        email_input = driver.find_element(*RegisterForm.EMAIL_INPUT)
+        email_input.clear()
+        email_input.send_keys(login)
+        
+        password_input = driver.find_element(*RegisterForm.PASSWORD_INPUT)
+        password_input.clear()
+        password_input.send_keys(password)
+        
+        driver.find_element(*RegisterForm.REGISTER_BUTTON).click()
+        wait.until(EC.url_contains("/login"))
+        
+        
         driver.get(URL_LOGIN)
 
         # Сначала авторизация — без неё тест не проверяет личный кабинет
         wait.until(EC.visibility_of_element_located(LoginPage.EMAIL_INPUT))
-        login = UserGenerator.generate_login()
-        password = UserGenerator.generate_password()
         driver.find_element(*LoginPage.EMAIL_INPUT).send_keys(login)
         driver.find_element(*LoginPage.PASSWORD_INPUT).send_keys(password)
         driver.find_element(*LoginPage.LOGIN_BUTTON).click()
@@ -30,13 +48,30 @@ class TestNavigation:
         title = wait.until(EC.visibility_of_element_located(ConstructorPage.BURGER_BUILDER_TITLE))
         assert title.text == "Соберите бургер"
 
-    def test_go_to_main_from_cabinet_by_logo(driver, wait):
+    def test_go_to_main_from_cabinet_by_logo(self, driver, wait):
+        driver.get(URL_REGISTER)
+        login = UserGenerator.generate_login()   # если generate_login возвращает полный email
+        password = UserGenerator.generate_password()
+        
+        name_input = driver.find_element(*RegisterForm.NAME)
+        name_input.clear()
+        name_input.send_keys("Миша")
+        
+        email_input = driver.find_element(*RegisterForm.EMAIL_INPUT)
+        email_input.clear()
+        email_input.send_keys(login)
+        
+        password_input = driver.find_element(*RegisterForm.PASSWORD_INPUT)
+        password_input.clear()
+        password_input.send_keys(password)
+        
+        driver.find_element(*RegisterForm.REGISTER_BUTTON).click()
+        wait.until(EC.url_contains("/login"))       
+        
         driver.get(URL_LOGIN)
 
         # Авторизация — без клика по «Войти» дальше личный кабинет не откроется
         wait.until(EC.visibility_of_element_located(LoginPage.EMAIL_INPUT))
-        login = UserGenerator.generate_login()
-        password = UserGenerator.generate_password()
         driver.find_element(*LoginPage.EMAIL_INPUT).send_keys(login)
         driver.find_element(*LoginPage.PASSWORD_INPUT).send_keys(password)
         driver.find_element(*LoginPage.LOGIN_BUTTON).click()
@@ -51,8 +86,9 @@ class TestNavigation:
         # Возврат на главную по клику на логотип
         logo = wait.until(EC.element_to_be_clickable(HeaderPage.LOGO))
         logo.click()
-
+        wait.until(EC.url_contains("/"))
     # Успешный переход: заголовок «Соберите бургер» на главной
-        title = wait.until(EC.visibility_of_element_located(ConstructorPage.BURGER_BUILDER_TITLE))
-        assert title.text == "Соберите бургер"
+        
+        assert wait.until(EC.visibility_of_element_located(ConstructorPage.BURGER_BUILDER_TITLE)).text == "Соберите бургер"
+
     
