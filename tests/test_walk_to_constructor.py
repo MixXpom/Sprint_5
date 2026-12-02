@@ -40,10 +40,7 @@ class TestSwitchTabsConstructor:
         # Нажатие кнопки "Булки"
         tab = wait.until(EC.element_to_be_clickable(ConstructorPage.TAB_BULKI))
         driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", tab)
-        try:
-            tab.click()
-        except ElementClickInterceptedException:
-            driver.execute_script("arguments[0].click();", tab)
+        driver.execute_script("arguments[0].click();", tab)
 
         assert wait.until(EC.text_to_be_present_in_element_attribute(ConstructorPage.TAB_BULKI, "class", "tab_tab_type_current")), "После клика вкладка «Булки» не стала активной"
 
